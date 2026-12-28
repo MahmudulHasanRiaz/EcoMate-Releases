@@ -26,6 +26,38 @@ a.dl:hover{border-color:var(--blue);background:#EDF3FF}.dl.off{opacity:.55}.dl s
 .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}.num{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:10px}
 details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0}summary{font-weight:800;cursor:pointer;min-height:32px}
 details p{color:var(--mut)}footer{color:var(--mut);text-align:center;margin-top:44px;font-size:14px}
+
+/* wow motion */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#071D66,#1446CB,#2E6BFF,#00A3FF,#1446CB);background-size:300% 300%;animation:grad 14s ease infinite}
+@keyframes grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;pointer-events:none}
+.hero:before{width:420px;height:420px;right:-120px;top:-180px;background:radial-gradient(circle,#7FB2FF88,transparent 65%);animation:orb 9s ease-in-out infinite alternate}
+.hero:after{width:300px;height:300px;left:-100px;bottom:-160px;background:radial-gradient(circle,#00E0FF55,transparent 65%);animation:orb 11s ease-in-out infinite alternate-reverse}
+@keyframes orb{to{transform:translate(-40px,50px) scale(1.15)}}
+.bar,.hero-in{position:relative;z-index:1}
+.tile{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 24px 40px #001a664d)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.hero h1{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.sub{animation:rise .8s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.chip{animation:pop .6s cubic-bezier(.2,1.4,.3,1) both}.chip:nth-child(2){animation-delay:.15s}.chip:nth-child(3){animation-delay:.25s}.chip:nth-child(4){animation-delay:.35s}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(10px)}}
+.floaters{display:flex;gap:10px;margin-top:22px}.floaters span{width:44px;height:44px;display:block;animation:float 4.5s ease-in-out infinite}
+.floaters span:nth-child(2){animation-delay:.6s}.floaters span:nth-child(3){animation-delay:1.2s}.floaters span:nth-child(4){animation-delay:1.8s}.floaters span:nth-child(5){animation-delay:2.4s}
+.floaters svg{width:100%;height:100%}
+.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px #1446cb2b}
+.card:hover .mini{animation:wiggle .6s ease}
+@keyframes wiggle{25%{transform:rotate(-6deg) scale(1.08)}60%{transform:rotate(5deg)}}
+a.dl{transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden}
+a.dl:hover{transform:translateX(4px)}a.dl:active{transform:scale(.98)}
+a.dl:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff66 50%,transparent 60%);transform:translateX(-120%);transition:transform .6s}
+a.dl:hover:after{transform:translateX(120%)}
+.go{transition:transform .2s}a.dl:hover .go{transform:scale(1.08)}
+.lang button{transition:all .25s}.lang button:active{transform:scale(.94)}
+details{transition:border-color .25s}details[open]{border-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 :focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
 </style></head><body>
 <header class="hero"><div class="bar"><div class="lock" aria-label="EcoMate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 503.94 86.63">
@@ -37,7 +69,7 @@ details p{color:var(--mut)}footer{color:var(--mut);text-align:center;margin-top:
   <title>EcoMate - Final White on Brand</title>
   <rect x="0" y="0" rx="43" fill="#1446CB"/>
   <g transform="translate(-8.42,-10.13) scale(1.099)" fill="#FFFFFF"><path d="M 98.33 26.71 C 75.42 43.69 34.42 82.87 66.20 107.43 C 59.44 98.66 60.88 81.85 86.90 61.92 C 102.94 49.73 105.11 36.19 98.33 26.71 Z"/><path d="M 115.08 56.21 C 92.17 73.19 51.17 112.37 82.95 136.93 C 76.19 128.16 77.63 111.35 103.65 91.42 C 119.69 79.23 121.86 65.69 115.08 56.21 Z"/><path d="M 131.83 85.71 C 108.92 102.69 67.92 141.87 99.70 166.43 C 92.94 157.66 94.38 140.85 120.40 120.92 C 136.44 108.73 138.61 95.19 131.83 85.71 Z"/></g>
-</svg></div><div><h1 data-i="title"></h1><p class="sub" data-i="sub"></p><div class="chips"><span class="chip">Android</span><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">iOS</span></div></div></div></header>
+</svg></div><div><h1 data-i="title"></h1><p class="sub" data-i="sub"></p><div class="floaters" aria-hidden="true"></div><div class="chips"><span class="chip">Android</span><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">iOS</span></div></div></div></header>
 <main class="wrap"><div id="apps" class="grid"></div>
 <section class="sec"><h2 data-i="guide"></h2><div class="steps" id="steps"></div></section>
 <section class="sec"><h2 data-i="faq"></h2><div id="faqs"></div></section>
@@ -74,12 +106,17 @@ function render(){const t=T[lang];document.documentElement.lang=lang;
    const a=find(rel,plat,varr),label=plat==="Android"?varr:plat;
    body+=a?`<a class="dl" href="${a.browser_download_url}"><span>${label}<small>${fmt(a.size)}</small></span><span class="go">${t.dl}</span></a>`
           :`<div class="dl off" aria-disabled="true"><span>${label}</span><span class="go">${t.soon}</span></div>`});
-  return `<section class="card"><div class="head"><div class="mini">${TILE}</div><div><h2>${name}</h2>${meta}</div></div><p class="desc">${desc}</p>${body}</section>`}).join("");
- steps.innerHTML=t.steps.map((s,i)=>`<div class="step"><div class="num">${i+1}</div><strong>${s[0]}</strong><p class="desc">${s[1]}</p></div>`).join("");
- faqs.innerHTML=t.faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}
+  return `<section class="card reveal"><div class="head"><div class="mini">${TILE}</div><div><h2>${name}</h2>${meta}</div></div><p class="desc">${desc}</p>${body}</section>`}).join("");
+ steps.innerHTML=t.steps.map((s,i)=>`<div class="step reveal"><div class="num">${i+1}</div><strong>${s[0]}</strong><p class="desc">${s[1]}</p></div>`).join("");
+ faqs.innerHTML=t.faqs.map(f=>`<details class="reveal"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}
 bn.onclick=()=>{lang="bn";localStorage.setItem("lang",lang);render()};
 en.onclick=()=>{lang="en";localStorage.setItem("lang",lang);render()};
-render();
+
+document.querySelector(".floaters").innerHTML=TILE.repeat(5).replaceAll("<svg","<span><svg").replaceAll("</svg>","</svg></span>");
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(i%2)*90+"ms";e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll(".reveal:not(.in)").forEach(e=>io.observe(e));
+new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});watch();
+render();watch();
 fetch("releases.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(r=>{if(Array.isArray(r)&&r.length){rels=r;render()}}).catch(()=>{});
 fetch("https://api.github.com/repos/MahmudulHasanRiaz/EcoMate-Releases/releases?per_page=100",{headers:{Accept:"application/vnd.github+json"}})
 .then(r=>{if(!r.ok)throw 0;return r.json()}).then(r=>{if(Array.isArray(r)){rels=r;render()}}).catch(()=>{});
