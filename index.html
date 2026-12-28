@@ -1,39 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EcoMate Apps — Download</title><meta name="description" content="Official EcoMate app downloads for Android, Windows, macOS and iOS.">
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EcoMate Apps</title><meta name="description" content="EcoMate official app downloads">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20192%20192%22%3E%0A%20%20%3Ctitle%3EEcoMate%20-%20Final%20White%20on%20Brand%3C/title%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20rx%3D%2243%22%20fill%3D%22%231446CB%22/%3E%0A%20%20%3Cg%20transform%3D%22translate%28-8.42%2C-10.13%29%20scale%281.099%29%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M%2098.33%2026.71%20C%2075.42%2043.69%2034.42%2082.87%2066.20%20107.43%20C%2059.44%2098.66%2060.88%2081.85%2086.90%2061.92%20C%20102.94%2049.73%20105.11%2036.19%2098.33%2026.71%20Z%22/%3E%3Cpath%20d%3D%22M%20115.08%2056.21%20C%2092.17%2073.19%2051.17%20112.37%2082.95%20136.93%20C%2076.19%20128.16%2077.63%20111.35%20103.65%2091.42%20C%20119.69%2079.23%20121.86%2065.69%20115.08%2056.21%20Z%22/%3E%3Cpath%20d%3D%22M%20131.83%2085.71%20C%20108.92%20102.69%2067.92%20141.87%2099.70%20166.43%20C%2092.94%20157.66%2094.38%20140.85%20120.40%20120.92%20C%20136.44%20108.73%20138.61%2095.19%20131.83%2085.71%20Z%22/%3E%3C/g%3E%0A%3C/svg%3E">
 <style>
-:root{--blue:#1446cb;--ink:#0b1530;--mut:#5a6a8a;--bg:#f4f7ff;--card:#fff;--line:#dbe4f7}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#eaf0ff,var(--bg) 320px);color:var(--ink)}
-.wrap{max-width:1080px;margin:auto;padding:48px 20px 64px}
-.logo{width:64px;height:64px;border-radius:16px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:800;font-size:30px;box-shadow:0 12px 30px #1446cb44}
-h1{font-size:clamp(30px,5vw,46px);margin:18px 0 6px;letter-spacing:-.02em}.sub{color:var(--mut);font-size:17px;margin:0 0 36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 6px 24px #1446cb12}
-.card h2{margin:0 0 4px;font-size:21px}.meta{color:var(--mut);font-size:13px;margin-bottom:16px}
-.plat{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:14px 0 8px}
-a.dl{display:flex;justify-content:space-between;gap:10px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:6px 0;font-weight:600}
-a.dl:hover{border-color:var(--blue);background:#f0f4ff}a.dl small{color:var(--mut);font-weight:500;white-space:nowrap}
-.empty{color:var(--mut)}footer{margin-top:44px;color:var(--mut);font-size:13px}
-</style></head><body><div class="wrap">
-<div class="logo">e</div><h1>EcoMate Apps</h1>
-<p class="sub">Official downloads — Android, Windows, macOS &amp; iOS. Always the latest production build. / অফিসিয়াল ডাউনলোড — সবসময় সর্বশেষ সংস্করণ।</p>
-<div id="apps" class="grid"><p class="empty">Loading latest releases…</p></div>
-<footer>Binaries are published automatically by EcoMate CI. Android: download the arm64 APK (most phones). iOS builds need TestFlight/App Store for real iPhones.</footer>
-</div><script>
-const APPS=[['ecomate','EcoMate'],['inbox','EcoMate Inbox'],['packing','EcoMate Packing'],['orders','EcoMate Order Management'],['pos','EcoMate POS']];
-const fmt=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
-function plat(n){if(n.endsWith('.apk'))return'Android';if(/Windows/.test(n))return'Windows';if(/macOS/.test(n))return'macOS';if(/iOS/.test(n))return'iOS';if(/Web/.test(n))return'Web';return'Other'}
-function variant(n){if(/arm64/.test(n))return'arm64 — most phones';if(/armeabi/.test(n))return'armeabi-v7a — older phones';if(/x86_64/.test(n))return'x86_64 — emulator';return n}
-fetch('https://api.github.com/repos/MahmudulHasanRiaz/EcoMate-Releases/releases?per_page=100')
-.then(r=>r.json()).then(rels=>{
- const byTag={};rels.forEach(r=>byTag[r.tag_name]=r);
- const html=APPS.map(([key,name])=>{
-  const rel=byTag[key+'-latest'];
-  if(!rel||!rel.assets.length)return `<section class="card"><h2>${name}</h2><p class="empty">Coming soon.</p></section>`;
-  const groups={};rel.assets.forEach(a=>{(groups[plat(a.name)]??=[]).push(a)});
-  const order=['Android','Windows','macOS','iOS','Web','Other'];
-  const body=order.filter(p=>groups[p]).map(p=>`<div class="plat">${p}</div>`+groups[p].map(a=>`<a class="dl" href="${a.browser_download_url}"><span>${variant(a.name)}</span><small>${fmt(a.size)} ↓</small></a>`).join('')).join('');
-  return `<section class="card"><h2>${name}</h2><div class="meta">Updated ${new Date(rel.published_at||rel.created_at).toLocaleDateString()}</div>${body}</section>`;
- }).join('');
- document.getElementById('apps').innerHTML=html;
-}).catch(()=>document.getElementById('apps').innerHTML='<p class="empty">Could not load releases. <a href="https://github.com/MahmudulHasanRiaz/EcoMate-Releases/releases">Open GitHub releases</a></p>');
+:root{--blue:#1446CB;--blue2:#2E6BFF;--ink:#0A1430;--mut:#54648C;--bg:#EEF3FF;--card:#fff;--line:#D9E4FA;--r:4px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:"Anek Bangla",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5}
+.hero{background:linear-gradient(135deg,#0B2E8F,#1446CB 55%,#2E6BFF);color:#fff;padding:max(20px,env(safe-area-inset-top)) 20px 34px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -30% -70% 35%;height:280px;background:radial-gradient(closest-side,#ffffff33,transparent);pointer-events:none}
+.bar{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;position:relative;z-index:1}
+.lock{height:38px}.lock svg{height:38px;width:auto;display:block}
+.lang{display:flex;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:#fff;font:inherit;font-weight:700;padding:6px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.hero-in{max-width:1120px;margin:34px auto 0;display:flex;gap:22px;align-items:center;position:relative;z-index:1}
+.tile{width:96px;height:96px;flex:0 0 auto;filter:drop-shadow(0 16px 28px #04164d66)}.tile svg{width:100%;height:100%}
+h1{font-size:clamp(32px,8vw,56px);line-height:1.08;margin:0 0 8px;letter-spacing:-.02em}
+.sub{margin:0;color:#DCE8FF;font-size:clamp(16px,4.4vw,20px);max-width:34em}
+.wrap{max-width:1120px;margin:auto;padding:24px 16px 56px}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.wrap{padding:32px 20px 64px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 10px 30px #1446cb14}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.mini{width:52px;height:52px;flex:0 0 auto}.mini svg{width:100%;height:100%}
+.card h2{margin:0;font-size:22px;line-height:1.2}.meta{color:var(--mut);font-size:14px}
+.plat{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--blue);margin:18px 0 8px;font-size:15px}
+.plat svg{width:20px;height:20px;fill:currentColor}
+a.dl{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:8px 0;font-weight:700;background:#F8FAFF}
+a.dl:active,a.dl:hover{border-color:var(--blue);background:#EDF3FF}
+a.dl small{color:var(--mut);font-weight:600;white-space:nowrap}
+.dl .go{background:var(--blue);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.empty{color:var(--mut);margin:8px 0 2px}
+.skel{height:150px;border-radius:var(--r);background:linear-gradient(100deg,#fff 40%,#E3ECFF 50%,#fff 60%);background-size:200% 100%;animation:s 1.2s infinite}
+@keyframes s{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
+footer{color:var(--mut);font-size:14px;margin-top:28px;text-align:center}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+</style></head><body>
+<header class="hero"><div class="bar"><div class="lock" aria-label="EcoMate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 503.94 86.63">
+  <g transform="scale(0.62) translate(-54.57,-26.71)"><path d="M 98.33 26.71 C 75.42 43.69 34.42 82.87 66.20 107.43 C 59.44 98.66 60.88 81.85 86.90 61.92 C 102.94 49.73 105.11 36.19 98.33 26.71 Z" fill="#FFFFFF"/><path d="M 115.08 56.21 C 92.17 73.19 51.17 112.37 82.95 136.93 C 76.19 128.16 77.63 111.35 103.65 91.42 C 119.69 79.23 121.86 65.69 115.08 56.21 Z" fill="#FFFFFF"/><path d="M 131.83 85.71 C 108.92 102.69 67.92 141.87 99.70 166.43 C 92.94 157.66 94.38 140.85 120.40 120.92 C 136.44 108.73 138.61 95.19 131.83 85.71 Z" fill="#FFFFFF"/></g>
+  <text x="66.15" y="80.81" font-family="Plus Jakarta Sans" font-weight="700" font-size="100" letter-spacing="-2" fill="#FFFFFF"><tspan fill="#FFFFFF">Eco</tspan><tspan>Mate</tspan></text>
+</svg></div>
+<div class="lang" role="group" aria-label="Language"><button id="bn" aria-pressed="true">বাংলা</button><button id="en" aria-pressed="false">EN</button></div></div>
+<div class="hero-in"><div class="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <title>EcoMate - Final White on Brand</title>
+  <rect x="0" y="0" rx="43" fill="#1446CB"/>
+  <g transform="translate(-8.42,-10.13) scale(1.099)" fill="#FFFFFF"><path d="M 98.33 26.71 C 75.42 43.69 34.42 82.87 66.20 107.43 C 59.44 98.66 60.88 81.85 86.90 61.92 C 102.94 49.73 105.11 36.19 98.33 26.71 Z"/><path d="M 115.08 56.21 C 92.17 73.19 51.17 112.37 82.95 136.93 C 76.19 128.16 77.63 111.35 103.65 91.42 C 119.69 79.23 121.86 65.69 115.08 56.21 Z"/><path d="M 131.83 85.71 C 108.92 102.69 67.92 141.87 99.70 166.43 C 92.94 157.66 94.38 140.85 120.40 120.92 C 136.44 108.73 138.61 95.19 131.83 85.71 Z"/></g>
+</svg></div><div><h1 data-i="title"></h1><p class="sub" data-i="sub"></p></div></div></header>
+<main class="wrap"><div id="apps" class="grid"><div class="skel"></div><div class="skel"></div></div>
+<footer data-i="foot"></footer></main>
+<script>
+const TILE=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <title>EcoMate - Final White on Brand</title>
+  <rect x="0" y="0" rx="43" fill="#1446CB"/>
+  <g transform="translate(-8.42,-10.13) scale(1.099)" fill="#FFFFFF"><path d="M 98.33 26.71 C 75.42 43.69 34.42 82.87 66.20 107.43 C 59.44 98.66 60.88 81.85 86.90 61.92 C 102.94 49.73 105.11 36.19 98.33 26.71 Z"/><path d="M 115.08 56.21 C 92.17 73.19 51.17 112.37 82.95 136.93 C 76.19 128.16 77.63 111.35 103.65 91.42 C 119.69 79.23 121.86 65.69 115.08 56.21 Z"/><path d="M 131.83 85.71 C 108.92 102.69 67.92 141.87 99.70 166.43 C 92.94 157.66 94.38 140.85 120.40 120.92 C 136.44 108.73 138.61 95.19 131.83 85.71 Z"/></g>
+</svg>`;
+const T={
+bn:{title:"EcoMate অ্যাপ ডাউনলোড",sub:"Android, Windows, macOS আর iOS — সবসময় সর্বশেষ প্রোডাকশন সংস্করণ।",foot:"Android-এ বেশিরভাগ ফোনের জন্য arm64 ডাউনলোড করুন।",soon:"শীঘ্রই আসছে।",upd:"হালনাগাদ",dl:"ডাউনলোড",err:"রিলিজ লোড করা যায়নি।",open:"GitHub রিলিজ খুলুন",arm:"arm64 — বেশিরভাগ ফোন",old:"armeabi-v7a — পুরনো ফোন",emu:"x86_64 — এমুলেটর",apps:{ecomate:"EcoMate",inbox:"EcoMate Inbox",packing:"EcoMate Packing",orders:"EcoMate Order Management",pos:"EcoMate POS"}},
+en:{title:"Download EcoMate Apps",sub:"Android, Windows, macOS and iOS — always the latest production build.",foot:"On Android, download arm64 for most phones.",soon:"Coming soon.",upd:"Updated",dl:"Download",err:"Could not load releases.",open:"Open GitHub releases",arm:"arm64 — most phones",old:"armeabi-v7a — older phones",emu:"x86_64 — emulator",apps:{ecomate:"EcoMate",inbox:"EcoMate Inbox",packing:"EcoMate Packing",orders:"EcoMate Order Management",pos:"EcoMate POS"}}};
+let lang=localStorage.getItem("lang")||"bn",rels=null;
+const APPS=["ecomate","inbox","packing","orders","pos"];
+const fmt=b=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.round(b/1024)+" KB";
+const plat=n=>n.endsWith(".apk")?"Android":/Windows/.test(n)?"Windows":/macOS/.test(n)?"macOS":/iOS/.test(n)?"iOS":/Web/.test(n)?"Web":"Other";
+function variant(n,t){return /arm64/.test(n)?t.arm:/armeabi/.test(n)?t.old:/x86_64/.test(n)?t.emu:n.replace(/^EcoMate[^.]*?[-_]/,"")}
+function render(){const t=T[lang];document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t[e.dataset.i]);
+ bn.setAttribute("aria-pressed",lang==="bn");en.setAttribute("aria-pressed",lang==="en");
+ if(!rels)return;
+ const by={};rels.forEach(r=>by[r.tag_name]=r);
+ apps.innerHTML=APPS.map(k=>{const rel=by[k+"-latest"],name=t.apps[k];
+  const head=`<div class="head"><div class="mini">${TILE}</div><div><h2>${name}</h2>${rel?`<div class="meta">${t.upd} ${new Date(rel.published_at||rel.created_at).toLocaleDateString(lang==="bn"?"bn-BD":"en-GB")}</div>`:""}</div></div>`;
+  if(!rel||!rel.assets.length)return `<section class="card">${head}<p class="empty">${t.soon}</p></section>`;
+  const g={};rel.assets.forEach(a=>(g[plat(a.name)]??=[]).push(a));
+  const body=["Android","Windows","macOS","iOS","Web","Other"].filter(p=>g[p]).map(p=>`<div class="plat">${p}</div>`+g[p].map(a=>`<a class="dl" href="${a.browser_download_url}"><span>${variant(a.name,t)}<br><small>${fmt(a.size)}</small></span><span class="go">${t.dl}</span></a>`).join("")).join("");
+  return `<section class="card">${head}${body}</section>`}).join("")}
+bn.onclick=()=>{lang="bn";localStorage.setItem("lang",lang);render()};
+en.onclick=()=>{lang="en";localStorage.setItem("lang",lang);render()};
+render();
+fetch("https://api.github.com/repos/MahmudulHasanRiaz/EcoMate-Releases/releases?per_page=100")
+.then(r=>r.json()).then(r=>{rels=r;render()})
+.catch(()=>{const t=T[lang];apps.innerHTML=`<p class="empty">${t.err} <a href="https://github.com/MahmudulHasanRiaz/EcoMate-Releases/releases">${t.open}</a></p>`});
 </script></body></html>
