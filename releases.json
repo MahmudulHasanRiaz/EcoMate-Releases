@@ -1,1 +1,29 @@
-[]
+[
+ {
+  "tag_name": "inbox-latest",
+  "name": "EcoMate Inbox \u2014 Latest (production)",
+  "published_at": "2026-12-28T19:41:24Z",
+  "assets": [
+   {
+    "name": "EcoMate-Inbox-arm64.apk",
+    "size": 23137739,
+    "browser_download_url": "https://github.com/MahmudulHasanRiaz/EcoMate-Releases/releases/download/inbox-latest/EcoMate-Inbox-arm64.apk"
+   },
+   {
+    "name": "EcoMate-Inbox-armeabi-v7a.apk",
+    "size": 20924475,
+    "browser_download_url": "https://github.com/MahmudulHasanRiaz/EcoMate-Releases/releases/download/inbox-latest/EcoMate-Inbox-armeabi-v7a.apk"
+   },
+   {
+    "name": "EcoMate-Inbox-Windows.zip",
+    "size": 15177634,
+    "browser_download_url": "https://github.com/MahmudulHasanRiaz/EcoMate-Releases/releases/download/inbox-latest/EcoMate-Inbox-Windows.zip"
+   },
+   {
+    "name": "EcoMate-Inbox-x86_64.apk",
+    "size": 24513993,
+    "browser_download_url": "https://github.com/MahmudulHasanRiaz/EcoMate-Releases/releases/download/inbox-latest/EcoMate-Inbox-x86_64.apk"
+   }
+  ]
+ }
+]

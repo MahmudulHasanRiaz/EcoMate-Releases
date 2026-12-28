@@ -1,123 +1,584 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>EcoMate Apps</title><meta name="description" content="EcoMate official app downloads">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20192%20192%22%3E%0A%20%20%3Ctitle%3EEcoMate%20-%20Final%20White%20on%20Brand%3C/title%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20rx%3D%2243%22%20fill%3D%22%231446CB%22/%3E%0A%20%20%3Cg%20transform%3D%22translate%28-8.42%2C-10.13%29%20scale%281.099%29%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M%2098.33%2026.71%20C%2075.42%2043.69%2034.42%2082.87%2066.20%20107.43%20C%2059.44%2098.66%2060.88%2081.85%2086.90%2061.92%20C%20102.94%2049.73%20105.11%2036.19%2098.33%2026.71%20Z%22/%3E%3Cpath%20d%3D%22M%20115.08%2056.21%20C%2092.17%2073.19%2051.17%20112.37%2082.95%20136.93%20C%2076.19%20128.16%2077.63%20111.35%20103.65%2091.42%20C%20119.69%2079.23%20121.86%2065.69%20115.08%2056.21%20Z%22/%3E%3Cpath%20d%3D%22M%20131.83%2085.71%20C%20108.92%20102.69%2067.92%20141.87%2099.70%20166.43%20C%2092.94%20157.66%2094.38%20140.85%20120.40%20120.92%20C%20136.44%20108.73%20138.61%2095.19%20131.83%2085.71%20Z%22/%3E%3C/g%3E%0A%3C/svg%3E">
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231446cb%27/%3E%3Cpath d=%27M44 10C32 15 22 25 19 38c7-10 17-17 28-20-1-3-2-6-3-8Z%27 fill=%27white%27/%3E%3Cpath d=%27M48 24C36 29 27 38 23 51c8-10 18-17 28-20-1-2-2-5-3-7Z%27 fill=%27white%27 opacity=%27.65%27/%3E%3C/svg%3E">
+<meta name="description" content="EcoMate অ্যাপ ডাউনলোড — Android, Windows, macOS, iOS">
+<title>EcoMate অ্যাপ ডাউনলোড</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#1446CB;--blue2:#2E6BFF;--ink:#0A1430;--mut:#54648C;--bg:#EEF3FF;--card:#fff;--line:#D9E4FA}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:"Anek Bangla",system-ui,sans-serif;font-size:17px;line-height:1.55}
-.hero{background:linear-gradient(135deg,#0B2E8F,#1446CB 55%,#2E6BFF);color:#fff;padding:max(20px,env(safe-area-inset-top)) 20px 40px}
-.bar,.hero-in,.wrap{max-width:1120px;margin:auto}.bar{display:flex;justify-content:space-between;align-items:center}
-.lock svg{height:38px}.lang{display:flex;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:3px}
-.lang button{border:0;background:transparent;color:#fff;font:inherit;font-weight:700;padding:6px 16px;border-radius:999px;min-height:40px;cursor:pointer}
-.lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
-.hero-in{display:flex;gap:22px;align-items:center;margin-top:36px}.tile{width:104px;height:104px;flex:0 0 auto}.tile svg{width:100%;height:100%}
-h1{font-size:clamp(32px,8vw,56px);line-height:1.08;margin:0 0 8px}.sub{color:#DCE8FF;margin:0}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700}
-.wrap{padding:26px 16px 60px}.grid{display:grid;gap:16px}@media(min-width:820px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 32px #1446cb14}
-.head{display:flex;gap:14px;align-items:center}.mini{width:56px;height:56px;flex:0 0 auto}.mini svg{width:100%;height:100%}
-h2{margin:0;font-size:23px}.desc{color:var(--mut);margin:10px 0 4px}.meta{color:var(--mut);font-size:14px}
-.badge{display:inline-block;background:#E7EEFF;color:var(--blue);font-weight:800;font-size:13px;border-radius:999px;padding:3px 12px}
-.plat{font-weight:800;color:var(--blue);margin:18px 0 8px}
-a.dl,.dl{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin:8px 0;font-weight:700;background:#F8FAFF}
-a.dl:hover{border-color:var(--blue);background:#EDF3FF}.dl.off{opacity:.55}.dl small{color:var(--mut);font-weight:600;display:block}
-.go{background:var(--blue);color:#fff;border-radius:999px;padding:6px 15px;font-size:14px;white-space:nowrap}.off .go{background:#94A6C9}
-.sec{margin-top:36px}.sec h2{font-size:27px;margin-bottom:14px}
-.steps{display:grid;gap:12px}@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
-.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}.num{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:10px}
-details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0}summary{font-weight:800;cursor:pointer;min-height:32px}
-details p{color:var(--mut)}footer{color:var(--mut);text-align:center;margin-top:44px;font-size:14px}
+:root{
+  --brand:#1446cb; --brand-deep:#0a2e8f; --brand-bright:#1f6bff;
+  --bg:#eef3fe; --card:#ffffff; --ink:#0e1a33; --muted:#5a6a8a;
+  --line:#dbe4f7; --track:rgba(255,255,255,.16); --header:rgba(255,255,255,.82);
+  --grey-btn:#e7ecf6; --grey-ink:#7c8aa8; --green:#0e9f6e;
+  --shadow:0 10px 30px rgba(20,70,203,.10),0 2px 8px rgba(14,26,51,.05);
+  --shadow-btn:0 8px 20px rgba(20,70,203,.35);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#070f22; --card:#101c38; --ink:#eef3ff; --muted:#9db0d4;
+    --line:#22345e; --header:rgba(9,17,36,.82);
+    --grey-btn:#1a2949; --grey-ink:#7f93ba;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Anek Bangla",system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(900px 480px at 85% -120px,rgba(31,107,255,.16),transparent 60%),
+    radial-gradient(700px 420px at -10% 30%,rgba(20,70,203,.10),transparent 60%),
+    var(--bg);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{text-decoration:none}
+:focus-visible{outline:3px solid rgba(31,107,255,.55);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
 
-/* wow motion */
-.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#071D66,#1446CB,#2E6BFF,#00A3FF,#1446CB);background-size:300% 300%;animation:grad 14s ease infinite}
-@keyframes grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;pointer-events:none}
-.hero:before{width:420px;height:420px;right:-120px;top:-180px;background:radial-gradient(circle,#7FB2FF88,transparent 65%);animation:orb 9s ease-in-out infinite alternate}
-.hero:after{width:300px;height:300px;left:-100px;bottom:-160px;background:radial-gradient(circle,#00E0FF55,transparent 65%);animation:orb 11s ease-in-out infinite alternate-reverse}
-@keyframes orb{to{transform:translate(-40px,50px) scale(1.15)}}
-.bar,.hero-in{position:relative;z-index:1}
-.tile{animation:float 5s ease-in-out infinite;filter:drop-shadow(0 24px 40px #001a664d)}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
-.hero h1{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.sub{animation:rise .8s .12s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-.chip{animation:pop .6s cubic-bezier(.2,1.4,.3,1) both}.chip:nth-child(2){animation-delay:.15s}.chip:nth-child(3){animation-delay:.25s}.chip:nth-child(4){animation-delay:.35s}
-@keyframes pop{from{opacity:0;transform:scale(.6) translateY(10px)}}
-.floaters{display:flex;gap:10px;margin-top:22px}.floaters span{width:44px;height:44px;display:block;animation:float 4.5s ease-in-out infinite}
-.floaters span:nth-child(2){animation-delay:.6s}.floaters span:nth-child(3){animation-delay:1.2s}.floaters span:nth-child(4){animation-delay:1.8s}.floaters span:nth-child(5){animation-delay:2.4s}
-.floaters svg{width:100%;height:100%}
-.reveal{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px #1446cb2b}
-.card:hover .mini{animation:wiggle .6s ease}
-@keyframes wiggle{25%{transform:rotate(-6deg) scale(1.08)}60%{transform:rotate(5deg)}}
-a.dl{transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden}
-a.dl:hover{transform:translateX(4px)}a.dl:active{transform:scale(.98)}
-a.dl:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff66 50%,transparent 60%);transform:translateX(-120%);transition:transform .6s}
-a.dl:hover:after{transform:translateX(120%)}
-.go{transition:transform .2s}a.dl:hover .go{transform:scale(1.08)}
-.lang button{transition:all .25s}.lang button:active{transform:scale(.94)}
-details{transition:border-color .25s}details[open]{border-color:var(--blue)}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
-</style></head><body>
-<header class="hero"><div class="bar"><div class="lock" aria-label="EcoMate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 503.94 86.63">
-  <g transform="scale(0.62) translate(-54.57,-26.71)"><path d="M 98.33 26.71 C 75.42 43.69 34.42 82.87 66.20 107.43 C 59.44 98.66 60.88 81.85 86.90 61.92 C 102.94 49.73 105.11 36.19 98.33 26.71 Z" fill="#FFFFFF"/><path d="M 115.08 56.21 C 92.17 73.19 51.17 112.37 82.95 136.93 C 76.19 128.16 77.63 111.35 103.65 91.42 C 119.69 79.23 121.86 65.69 115.08 56.21 Z" fill="#FFFFFF"/><path d="M 131.83 85.71 C 108.92 102.69 67.92 141.87 99.70 166.43 C 92.94 157.66 94.38 140.85 120.40 120.92 C 136.44 108.73 138.61 95.19 131.83 85.71 Z" fill="#FFFFFF"/></g>
-  <text x="66.15" y="80.81" font-family="Plus Jakarta Sans" font-weight="700" font-size="100" letter-spacing="-2" fill="#FFFFFF"><tspan fill="#FFFFFF">Eco</tspan><tspan>Mate</tspan></text>
-</svg></div>
-<div class="lang" role="group" aria-label="Language"><button id="bn" aria-pressed="true">বাংলা</button><button id="en" aria-pressed="false">EN</button></div></div>
-<div class="hero-in"><div class="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
-  <title>EcoMate - Final White on Brand</title>
-  <rect x="0" y="0" rx="43" fill="#1446CB"/>
-  <g transform="translate(-8.42,-10.13) scale(1.099)" fill="#FFFFFF"><path d="M 98.33 26.71 C 75.42 43.69 34.42 82.87 66.20 107.43 C 59.44 98.66 60.88 81.85 86.90 61.92 C 102.94 49.73 105.11 36.19 98.33 26.71 Z"/><path d="M 115.08 56.21 C 92.17 73.19 51.17 112.37 82.95 136.93 C 76.19 128.16 77.63 111.35 103.65 91.42 C 119.69 79.23 121.86 65.69 115.08 56.21 Z"/><path d="M 131.83 85.71 C 108.92 102.69 67.92 141.87 99.70 166.43 C 92.94 157.66 94.38 140.85 120.40 120.92 C 136.44 108.73 138.61 95.19 131.83 85.71 Z"/></g>
-</svg></div><div><h1 data-i="title"></h1><p class="sub" data-i="sub"></p><div class="floaters" aria-hidden="true"></div><div class="chips"><span class="chip">Android</span><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">iOS</span></div></div></div></header>
-<main class="wrap"><div id="apps" class="grid"></div>
-<section class="sec"><h2 data-i="guide"></h2><div class="steps" id="steps"></div></section>
-<section class="sec"><h2 data-i="faq"></h2><div id="faqs"></div></section>
-<footer data-i="foot"></footer></main>
+/* ---------- header (the one and only logo) ---------- */
+header{
+  position:sticky;top:0;z-index:50;background:var(--header);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:23px;letter-spacing:-.02em}
+.logo .mark{width:34px;height:34px;color:var(--brand);flex:none}
+@media (prefers-color-scheme:dark){.logo .mark{color:#5b8cff}}
+.lang{display:flex;background:var(--grey-btn);border-radius:999px;padding:3px;position:relative}
+.lang button{
+  min-height:36px;padding:0 16px;border-radius:999px;font-weight:700;font-size:15px;
+  color:var(--muted);transition:color .2s;position:relative;z-index:1;
+}
+.lang button.on{color:#fff}
+.lang .pill{
+  position:absolute;top:3px;bottom:3px;border-radius:999px;background:var(--brand);
+  transition:transform .35s cubic-bezier(.34,1.4,.4,1),width .35s cubic-bezier(.34,1.4,.4,1);
+}
+
+/* ---------- hero ---------- */
+.hero{
+  margin-top:16px;border-radius:26px;position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(128deg,var(--brand-deep) 0%,var(--brand) 52%,var(--brand-bright) 115%);
+  padding:34px 22px 26px;box-shadow:0 22px 44px rgba(10,46,143,.35);
+}
+.hero .waves{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.hero-in{position:relative;animation:rise .7s cubic-bezier(.2,.8,.25,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(32px,7.4vw,52px);font-weight:800;line-height:1.14;letter-spacing:-.01em}
+.hero p{margin-top:10px;font-size:clamp(16px,3.6vw,19px);color:rgba(255,255,255,.86);max-width:34em;line-height:1.55}
+.detected{margin-top:16px;font-size:14px;font-weight:600;color:rgba(255,255,255,.78);display:flex;align-items:center;gap:7px}
+.detected .dot{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.25)}
+
+/* platform selector */
+.selector{
+  margin-top:14px;background:var(--track);border:1px solid rgba(255,255,255,.28);
+  border-radius:18px;padding:5px;display:grid;grid-template-columns:repeat(4,1fr);position:relative;
+  backdrop-filter:blur(6px);
+}
+.selector .pill{
+  position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);
+  background:#fff;border-radius:14px;box-shadow:0 6px 16px rgba(6,24,74,.35);
+  transition:transform .45s cubic-bezier(.34,1.35,.4,1);
+}
+.selector button{
+  position:relative;z-index:1;min-height:58px;border-radius:14px;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-weight:700;font-size:14px;transition:color .25s;padding:6px 2px;
+}
+.selector button svg{width:21px;height:21px;flex:none}
+.selector button.on{color:var(--brand)}
+
+/* ---------- app cards ---------- */
+.grid{display:grid;gap:14px;margin-top:18px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:18px;box-shadow:var(--shadow);
+}
+.card.anim{animation:rise .55s cubic-bezier(.2,.8,.25,1) both}
+.card-top{display:flex;gap:14px;align-items:flex-start}
+.tile{
+  width:54px;height:54px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px rgba(14,26,51,.18);
+}
+.tile svg{width:27px;height:27px}
+.card h2{font-size:21px;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.badge{
+  font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;line-height:1.5;
+}
+.badge.live{background:rgba(14,159,110,.13);color:var(--green)}
+.badge.soon{background:var(--grey-btn);color:var(--grey-ink)}
+.desc{color:var(--muted);font-size:16px;line-height:1.5;margin-top:3px}
+.meta{margin-top:7px;font-size:14px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.meta .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.meta .sep{opacity:.45}
+.dl{
+  margin-top:15px;width:100%;height:52px;border-radius:13px;position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:11px;padding:0 16px;
+  background:linear-gradient(120deg,var(--brand),var(--brand-bright));
+  color:#fff;font-weight:700;font-size:17px;box-shadow:var(--shadow-btn);
+  transition:transform .15s ease;
+}
+.dl:active{transform:scale(.975)}
+.dl svg.pf{width:20px;height:20px;flex:none}
+.dl .grow{flex:1;text-align:left;white-space:nowrap}
+.dl .size{
+  background:rgba(255,255,255,.22);border-radius:999px;padding:2px 11px;
+  font-size:13.5px;font-weight:700;flex:none;
+}
+.dl .arrow{width:20px;height:20px;flex:none}
+.dl::after{
+  content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-18deg);transition:left .6s ease;
+}
+@media (hover:hover){.dl:hover::after{left:115%}}
+.dl.disabled{
+  background:var(--grey-btn);color:var(--grey-ink);box-shadow:none;cursor:not-allowed;
+  justify-content:center;gap:9px;
+}
+.dl.disabled::after{display:none}
+.dl.disabled svg{width:19px;height:19px}
+.more{
+  margin-top:6px;width:100%;min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;
+  color:var(--brand);font-weight:700;font-size:15.5px;border-radius:10px;
+}
+@media (prefers-color-scheme:dark){.more{color:#7aa5ff}}
+.more svg{width:17px;height:17px;transition:transform .3s}
+.more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.versions{display:none;border-top:1px dashed var(--line);margin-top:4px;padding-top:8px}
+.versions.open{display:block;animation:rise .35s ease both}
+.vrow{display:flex;align-items:center;gap:11px;padding:9px 2px}
+.vrow + .vrow{border-top:1px solid var(--line)}
+.vrow svg.pf{width:19px;height:19px;color:var(--muted);flex:none}
+.vrow .vlabel{flex:1;font-weight:600;font-size:15.5px;line-height:1.35}
+.vrow .vlabel small{display:block;color:var(--muted);font-weight:500;font-size:13.5px}
+.vrow .rec{
+  font-size:11.5px;font-weight:700;color:var(--green);background:rgba(14,159,110,.13);
+  padding:1px 8px;border-radius:999px;margin-left:7px;vertical-align:2px;white-space:nowrap;
+}
+.vdl{
+  flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 15px;
+  border-radius:10px;background:var(--brand);color:#fff;font-weight:700;font-size:14.5px;
+  transition:transform .15s;
+}
+.vdl:active{transform:scale(.96)}
+.vdl svg{width:15px;height:15px}
+.vsoon{flex:none;color:var(--grey-ink);font-weight:700;font-size:14px;padding:0 6px}
+
+/* ---------- install + faq ---------- */
+section.block{margin-top:30px}
+section.block > h2{font-size:24px;font-weight:800;margin-bottom:13px}
+.steps{display:grid;gap:12px}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;
+  display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow);
+}
+.step .n{
+  width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-bright));color:#fff;
+  font-weight:800;font-size:16px;
+}
+.step h3{font-size:17px;font-weight:700;line-height:1.35}
+.step p{color:var(--muted);font-size:15.5px;line-height:1.55;margin-top:2px}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.faq details + details{border-top:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:17px 18px;font-weight:700;font-size:16.5px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:19px;height:19px;flex:none;color:var(--muted);transition:transform .3s}
+.faq details[open] summary svg{transform:rotate(180deg)}
+.faq .a{padding:0 18px 18px;color:var(--muted);font-size:15.5px;line-height:1.65}
+footer{
+  margin-top:36px;border-top:1px solid var(--line);padding:20px 0 30px;
+  color:var(--muted);font-size:14.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+
+@media (min-width:760px){
+  .hero{padding:48px 44px 38px;text-align:center}
+  .hero p{margin-left:auto;margin-right:auto}
+  .detected{justify-content:center}
+  .selector{max-width:620px;margin-left:auto;margin-right:auto}
+  .selector button{flex-direction:row;gap:9px;min-height:54px;font-size:16px}
+  .grid{grid-template-columns:1fr 1fr;gap:16px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <div class="logo" aria-label="EcoMate">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M34 4C24 8 15 16 12 27c6-8 14-14 24-17-1-2-1.4-4-2-6Z" fill="currentColor"/>
+        <path d="M38 15c-11 4-20 12-24 24 7-9 16-15 26-18-.6-2.2-1.3-4.2-2-6Z" fill="currentColor" opacity=".72"/>
+        <path d="M40 27c-10 4-18 10-22 19 6-7 14-12 23-15-.2-1.4-.5-2.8-1-4Z" fill="currentColor" opacity=".45"/>
+      </svg>
+      EcoMate
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <span class="pill" id="langPill"></span>
+      <button id="langBn" class="on" type="button">বাংলা</button>
+      <button id="langEn" type="button">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <svg class="waves" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.6">
+        <path d="M-40 330 C 220 250, 420 390, 700 300 S 980 210, 1060 250"/>
+        <path d="M-40 375 C 240 295, 450 430, 720 345 S 990 260, 1060 295"/>
+        <path d="M-40 285 C 200 210, 400 345, 680 258 S 970 165, 1060 205"/>
+      </g>
+      <circle cx="880" cy="70" r="130" fill="rgba(255,255,255,.07)"/>
+      <circle cx="70" cy="40" r="80" fill="rgba(255,255,255,.06)"/>
+    </svg>
+    <div class="hero-in">
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub"></p>
+      <div class="detected"><span class="dot"></span><span id="detectedText"></span></div>
+      <div class="selector" id="selector" role="tablist" aria-label="Platform">
+        <span class="pill" id="selPill"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" id="cards"></div>
+
+  <section class="block">
+    <h2 id="installTitle"></h2>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <section class="block">
+    <h2 id="faqTitle"></h2>
+    <div class="faq" id="faq"></div>
+  </section>
+
+  <footer>
+    <span id="footLeft"></span>
+    <span id="footRight"></span>
+  </footer>
+</main>
+
 <script>
-const TILE="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 192 192\">\n  <title>EcoMate - Final White on Brand</title>\n  <rect x=\"0\" y=\"0\" rx=\"43\" fill=\"#1446CB\"/>\n  <g transform=\"translate(-8.42,-10.13) scale(1.099)\" fill=\"#FFFFFF\"><path d=\"M 98.33 26.71 C 75.42 43.69 34.42 82.87 66.20 107.43 C 59.44 98.66 60.88 81.85 86.90 61.92 C 102.94 49.73 105.11 36.19 98.33 26.71 Z\"/><path d=\"M 115.08 56.21 C 92.17 73.19 51.17 112.37 82.95 136.93 C 76.19 128.16 77.63 111.35 103.65 91.42 C 119.69 79.23 121.86 65.69 115.08 56.21 Z\"/><path d=\"M 131.83 85.71 C 108.92 102.69 67.92 141.87 99.70 166.43 C 92.94 157.66 94.38 140.85 120.40 120.92 C 136.44 108.73 138.61 95.19 131.83 85.71 Z\"/></g>\n</svg>";
-const T={
-bn:{title:"EcoMate অ্যাপ ডাউনলোড",sub:"Android, Windows, macOS আর iOS — সবসময় সর্বশেষ প্রোডাকশন সংস্করণ।",soon:"শীঘ্রই আসছে",dl:"ডাউনলোড",upd:"হালনাগাদ",guide:"কীভাবে ইনস্টল করবেন",faq:"সাধারণ প্রশ্ন",foot:"© EcoMate — অফিসিয়াল ডাউনলোড পেজ। সবসময় সর্বশেষ সংস্করণ।",
-apps:{ecomate:["EcoMate","পুরো EcoMate অ্যাডমিন প্যানেল — অর্ডার, পণ্য, ইনবক্স সব এক অ্যাপে।"],inbox:["EcoMate Inbox","Messenger, Instagram, WhatsApp আর ওয়েবসাইটের সব মেসেজ এক জায়গায়।"],packing:["EcoMate Packing","প্যাকিং আর ডেলিভারির কাজ দ্রুত সামলান।"],orders:["EcoMate Order Management","অর্ডার দেখা, স্ট্যাটাস বদলানো আর কল করা।"],pos:["EcoMate POS","দোকানের কাউন্টারে দ্রুত বিক্রি আর বিল।"]},
-steps:[["ডাউনলোড করুন","আপনার ডিভাইস অনুযায়ী সংস্করণ বেছে ডাউনলোড করুন। Android-এ বেশিরভাগ ফোনের জন্য arm64।"],["ইনস্টল করুন","ডাউনলোড করা ফাইলটি খুলে ইনস্টল করুন। Android সতর্কতা দিলে 'তবুও ইনস্টল করুন' চাপুন।"],["লগইন করুন","EcoMate অ্যাকাউন্ট দিয়ে লগইন করুন — আপনার দোকানের সব তথ্য চলে আসবে।"]],
-faqs:[["কোন Android সংস্করণ নেব?","বেশিরভাগ ফোনের জন্য arm64। পুরনো ফোনে কাজ না করলে armeabi-v7a চেষ্টা করুন। x86_64 শুধু এমুলেটরের জন্য।"],["নতুন সংস্করণ এলে কী হবে?","এই পেজে সবসময় সর্বশেষ সংস্করণ থাকে। নতুনটি ডাউনলোড করে আগেরটির ওপর ইনস্টল করলেই হবে।"],["iOS / macOS কবে আসবে?","তৈরি হচ্ছে — এলেই এই পেজে ডাউনলোড অপশন চালু হয়ে যাবে।"]]},
-en:{title:"Download EcoMate Apps",sub:"Android, Windows, macOS and iOS — always the latest production build.",soon:"Coming soon",dl:"Download",upd:"Updated",guide:"How to install",faq:"Frequently asked questions",foot:"© EcoMate — official downloads. Always the latest version.",
-apps:{ecomate:["EcoMate","The full EcoMate admin panel — orders, products and inbox in one app."],inbox:["EcoMate Inbox","Messenger, Instagram, WhatsApp and website messages in one place."],packing:["EcoMate Packing","Handle packing and delivery fast."],orders:["EcoMate Order Management","View orders, change status and call customers."],pos:["EcoMate POS","Fast counter sales and billing for your shop."]},
-steps:[["Download","Pick your device version. On Android, arm64 fits most phones."],["Install","Open the downloaded file and install. If Android warns, tap 'Install anyway'."],["Sign in","Sign in with your EcoMate account — your shop data appears instantly."]],
-faqs:[["Which Android version?","arm64 for most phones. Try armeabi-v7a on older phones. x86_64 is for emulators only."],["What about updates?","This page always has the latest build. Download and install over the previous one."],["When iOS / macOS?","In preparation — the download option will activate here when ready."]]}};
-let lang=localStorage.getItem("lang")||"bn",rels=[];
-const APPS=["ecomate","inbox","packing","orders","pos"];
-const SLOTS=[["Android","arm64"],["Android","armeabi-v7a"],["Android","x86_64"],["Windows","Windows"],["macOS","macOS"],["iOS","iOS"]];
-const fmt=b=>b>1048576?(b/1048576).toFixed(1)+" MB":Math.round(b/1024)+" KB";
-function find(rel,plat,varr){if(!rel)return null;return (rel.assets||[]).find(a=>{const n=a.name;
- if(plat==="Android")return n.endsWith(".apk")&&n.includes(varr);
- if(plat==="Windows")return /windows/i.test(n)||/\.(exe|msi|zip)$/i.test(n)&&/win/i.test(n);
- if(plat==="macOS")return /macos|darwin/i.test(n)||n.endsWith(".dmg");
- if(plat==="iOS")return /ios/i.test(n)||n.endsWith(".ipa");return false})}
-function render(){const t=T[lang];document.documentElement.lang=lang;
- document.querySelectorAll("[data-i]").forEach(e=>{if(t[e.dataset.i])e.textContent=t[e.dataset.i]});
- bn.setAttribute("aria-pressed",lang==="bn");en.setAttribute("aria-pressed",lang==="en");
- const by={};(Array.isArray(rels)?rels:[]).forEach(r=>by[r.tag_name]=r);
- apps.innerHTML=APPS.map(k=>{const rel=by[k+"-latest"],[name,desc]=t.apps[k];
-  const any=rel&&(rel.assets||[]).length;
-  const meta=any?`<span class="badge">${rel.name||rel.tag_name}</span> <span class="meta">${t.upd} ${new Date(rel.published_at||rel.created_at).toLocaleDateString(lang==="bn"?"bn-BD":"en-GB")}</span>`:`<span class="badge">${t.soon}</span>`;
-  let last="",body="";
-  SLOTS.forEach(([plat,varr])=>{if(plat!==last){body+=`<div class="plat">${plat}</div>`;last=plat}
-   const a=find(rel,plat,varr),label=plat==="Android"?varr:plat;
-   body+=a?`<a class="dl" href="${a.browser_download_url}"><span>${label}<small>${fmt(a.size)}</small></span><span class="go">${t.dl}</span></a>`
-          :`<div class="dl off" aria-disabled="true"><span>${label}</span><span class="go">${t.soon}</span></div>`});
-  return `<section class="card reveal"><div class="head"><div class="mini">${TILE}</div><div><h2>${name}</h2>${meta}</div></div><p class="desc">${desc}</p>${body}</section>`}).join("");
- steps.innerHTML=t.steps.map((s,i)=>`<div class="step reveal"><div class="num">${i+1}</div><strong>${s[0]}</strong><p class="desc">${s[1]}</p></div>`).join("");
- faqs.innerHTML=t.faqs.map(f=>`<details class="reveal"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}
-bn.onclick=()=>{lang="bn";localStorage.setItem("lang",lang);render()};
-en.onclick=()=>{lang="en";localStorage.setItem("lang",lang);render()};
+var PF = {
+  android:{name:"Android", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 3.5 9.6 6M16.5 3.5 14.4 6"/><path d="M5.5 10.5a6.5 6.5 0 0 1 13 0Z" fill="currentColor" stroke="none"/><circle cx="9.2" cy="8.6" r="1" fill="#1446cb" stroke="none"/><circle cx="14.8" cy="8.6" r="1" fill="#1446cb" stroke="none"/><path d="M5.5 12.5h13v6a1.8 1.8 0 0 1-1.8 1.8H7.3a1.8 1.8 0 0 1-1.8-1.8Z" fill="currentColor" stroke="none"/><path d="M3 13v4.5M21 13v4.5M9 20.3V22M15 20.3V22"/></svg>'},
+  windows:{name:"Windows", icon:'<svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M0 93.7l183.6-25.3v177.4H0V93.7zm0 324.6l183.6 25.3V268.4H0v149.9zm203.8 28L448 480V268.4H203.8v177.9zm0-380.6v180.1H448V0L203.8 65.7z"/></svg>'},
+  macos:{name:"macOS", icon:'<svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>'},
+  ios:{name:"iOS", icon:null}
+};
+PF.ios.icon = PF.macos.icon;
+var PF_ORDER = ["android","windows","macos","ios"];
 
-document.querySelector(".floaters").innerHTML=TILE.repeat(5).replaceAll("<svg","<span><svg").replaceAll("</svg>","</svg></span>");
-const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(i%2)*90+"ms";e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-const watch=()=>document.querySelectorAll(".reveal:not(.in)").forEach(e=>io.observe(e));
-new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});watch();
-render();watch();
-fetch("releases.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(r=>{if(Array.isArray(r)&&r.length){rels=r;render()}}).catch(()=>{});
-fetch("https://api.github.com/repos/MahmudulHasanRiaz/EcoMate-Releases/releases?per_page=100",{headers:{Accept:"application/vnd.github+json"}})
-.then(r=>{if(!r.ok)throw 0;return r.json()}).then(r=>{if(Array.isArray(r)){rels=r;render()}}).catch(()=>{});
-</script></body></html>
+var APPS = [
+  { id:"inbox", name:"Inbox", color:"linear-gradient(135deg,#7c3aed,#a855f7)",
+    icon:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.3-1.1L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/>',
+    desc:{bn:"Messenger, WhatsApp, Instagram — সব চ্যানেলের মেসেজ এক জায়গায়।",
+          en:"Messenger, WhatsApp and Instagram messages, all in one place."} },
+  { id:"ecomate", name:"EcoMate", color:"linear-gradient(135deg,#1446cb,#1f6bff)",
+    icon:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+    desc:{bn:"পুরো অ্যাডমিন প্যানেল — অর্ডার, পণ্য, ইনবক্স সব এক অ্যাপে।",
+          en:"The full admin panel — orders, products and inbox in one app."} },
+  { id:"orders", name:"Orders", color:"linear-gradient(135deg,#f59e0b,#f97316)",
+    icon:'<path d="M6 2.8h12V21l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21Z"/><path d="M9 7.5h6M9 11h6M9 14.5h3.5"/>',
+    desc:{bn:"অর্ডার দেখা, স্ট্যাটাস বদল আর কুরিয়ার — দ্রুত হাতে।",
+          en:"View orders, update status and book couriers, fast."} },
+  { id:"packing", name:"Packing", color:"linear-gradient(135deg,#0e9f6e,#14b8a6)",
+    icon:'<path d="M12 2.8 21 7.6v8.8l-9 4.8-9-4.8V7.6Z"/><path d="M3.2 7.7 12 12.4l8.8-4.7M12 12.4v8.7"/>',
+    desc:{bn:"প্যাকিং আর লেবেল প্রিন্ট — গুদামের কাজ সহজে।",
+          en:"Packing and label printing, made easy for the warehouse."} },
+  { id:"pos", name:"POS", color:"linear-gradient(135deg,#e11d63,#f43f5e)",
+    icon:'<rect x="5" y="2.8" width="14" height="18.4" rx="2"/><path d="M8.5 6.8h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01" stroke-width="2.6"/>',
+    desc:{bn:"দোকানের বিক্রি আর হিসাব — ক্যাশ কাউন্টারের জন্য।",
+          en:"In-store sales and billing for the cash counter."} }
+];
+
+/* ---- live releases: manifest (same-origin) + GitHub API, all apps ---- */
+function assetSlot(a){
+  var n=a.name.toLowerCase();
+  if(n.endsWith(".apk")){
+    if(n.indexOf("arm64")>-1)return{pf:"android",label:"Android · arm64",rec:true};
+    if(n.indexOf("armeabi")>-1)return{pf:"android",label:"Android · armeabi-v7a"};
+    if(n.indexOf("x86_64")>-1)return{pf:"android",label:"Android · x86_64"};
+    return{pf:"android",label:"Android · APK"};
+  }
+  if(n.indexOf("windows")>-1||n.indexOf("-win")>-1||n.endsWith(".exe")||n.endsWith(".msi"))
+    return{pf:"windows",label:"Windows · "+n.split(".").pop().toUpperCase()};
+  if(n.indexOf("macos")>-1||n.indexOf("darwin")>-1||n.endsWith(".dmg"))
+    return{pf:"macos",label:"macOS · "+n.split(".").pop().toUpperCase()};
+  if(n.indexOf("ios")>-1||n.endsWith(".ipa"))
+    return{pf:"ios",label:"iOS · "+n.split(".").pop().toUpperCase()};
+  return null;
+}
+var SLOT_ORDER=["Android · arm64","Android · armeabi-v7a","Android · x86_64","windows","macos","ios"];
+function applyReleases(rels){
+  if(!Array.isArray(rels))return;
+  var by={}; rels.forEach(function(r){if(r&&r.tag_name)by[r.tag_name]=r;});
+  var changed=false;
+  APPS.forEach(function(app){
+    var rel=by[app.id+"-latest"];
+    var assets=(rel&&rel.assets||[]).filter(function(a){return assetSlot(a);});
+    if(!assets.length)return;
+    var d=new Date(rel.published_at||rel.created_at);
+    app.live=true;
+    app.date={bn:d.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"}),
+              en:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+    app.variants=assets.map(function(a){
+      var s=assetSlot(a);
+      return{pf:s.pf,label:s.label,rec:!!s.rec,size:Math.round(a.size/104857.6)/10,url:a.browser_download_url};
+    }).sort(function(x,y){
+      function k(v){var i=SLOT_ORDER.indexOf(v.label);return i>-1?i:SLOT_ORDER.indexOf(v.pf);}
+      return k(x)-k(y);
+    });
+    ["macos","ios"].forEach(function(p){
+      if(!app.variants.some(function(v){return v.pf===p;}))
+        app.variants.push({pf:p,label:PF[p].name});
+    });
+    app.main={};
+    PF_ORDER.forEach(function(p){
+      var cands=app.variants.filter(function(v){return v.pf===p&&v.url;});
+      var pick=cands.filter(function(v){return v.rec;})[0]||cands[0];
+      if(pick)app.main[p]={size:pick.size,url:pick.url};
+    });
+    changed=true;
+  });
+  if(changed)render();
+}
+function loadReleases(){
+  try{var c=localStorage.getItem("ecomate-releases");if(c)applyReleases(JSON.parse(c));}catch(e){}
+  fetch("releases.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[];})
+    .then(function(r){if(Array.isArray(r)&&r.length)applyReleases(r);}).catch(function(){});
+  fetch("https://api.github.com/repos/MahmudulHasanRiaz/EcoMate-Releases/releases?per_page=100",
+        {headers:{Accept:"application/vnd.github+json"}})
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(r){
+      if(Array.isArray(r)){
+        try{localStorage.setItem("ecomate-releases",JSON.stringify(r));}catch(e){}
+        applyReleases(r);
+      }
+    }).catch(function(){});
+}
+
+var T = {
+  bn:{
+    title:"EcoMate অ্যাপ ডাউনলোড",
+    sub:"আপনার ডিভাইস বেছে নিন — প্রতিটা অ্যাপের সর্বশেষ সংস্করণ এক ক্লিকে।",
+    detected:function(p){return "আপনার ডিভাইস ধরা পড়েছে: "+p;},
+    latest:"সর্বশেষ", soon:"শীঘ্রই আসছে",
+    downloadFor:function(p){return p+" ডাউনলোড";},
+    other:"অন্য সংস্করণ", rec:"প্রস্তাবিত", dl:"ডাউনলোড",
+    soonMeta:"প্রকাশ হলেই এখানে পাবেন",
+    install:"ইনস্টল যেভাবে করবেন",
+    faq:"সাধারণ প্রশ্ন",
+    footL:"EcoMate — সবসময় সর্বশেষ সংস্করণ", footR:"© ২০২৬ EcoMate",
+    steps:{
+      android:[["ডাউনলোড করুন","উপরের বাটনে চাপ দিলে APK ফাইলটি নামবে।"],
+               ["ফাইলটি খুলুন","ডাউনলোড শেষে ফাইলে চাপ দিন।"],
+               ["অনুমতি দিন","“এই উৎস থেকে ইনস্টল” চাইলে অনুমতি দিয়ে ইনস্টল শেষ করুন।"]],
+      windows:[["ডাউনলোড করুন","উপরের বাটনে চাপ দিলে ZIP ফাইলটি নামবে।"],
+               ["ZIP খুলুন","ফাইলটিতে ডান-ক্লিক করে “Extract All” করুন।"],
+               ["অ্যাপ চালান","ফোল্ডারের ভেতরের EcoMate অ্যাপটি খুলুন।"]],
+      macos:[["শীঘ্রই আসছে","macOS সংস্করণ প্রকাশের কাজ চলছে।"],
+             ["ততদিন","Android বা Windows সংস্করণ ব্যবহার করুন।"],
+             ["খবর পাবেন","প্রকাশ হলেই এই পেজে ডাউনলোড বাটন চালু হবে।"]],
+      ios:[["শীঘ্রই আসছে","iOS সংস্করণ প্রকাশের কাজ চলছে।"],
+           ["ততদিন","Android বা Windows সংস্করণ ব্যবহার করুন।"],
+           ["খবর পাবেন","প্রকাশ হলেই এই পেজে ডাউনলোড বাটন চালু হবে।"]]
+    },
+    faqs:[
+      ["কোন Android সংস্করণটা নেব?","বেশিরভাগ ফোনের জন্য arm64-ই ঠিক — উপরের বড় বাটনটাই সেটা। পুরনো ফোনে না চললে “অন্য সংস্করণ” থেকে armeabi-v7a নিন।"],
+      ["আপডেট কিভাবে পাব?","এই পেজে সবসময় সর্বশেষ সংস্করণ থাকে। নতুন সংস্করণ এলে এখান থেকে আবার ডাউনলোড করে ইনস্টল করলেই আপডেট হয়ে যাবে।"],
+      ["ডাউনলোড কি নিরাপদ?","হ্যাঁ — ফাইলগুলো EcoMate-এর অফিসিয়াল রিলিজ থেকে সরাসরি আসে, অন্য কোনো ওয়েবসাইট ঘুরে নয়।"]
+    ]
+  },
+  en:{
+    title:"Download EcoMate apps",
+    sub:"Pick your device — the latest version of every app, one tap away.",
+    detected:function(p){return "Your device detected: "+p;},
+    latest:"Latest", soon:"Coming soon",
+    downloadFor:function(p){return "Download for "+p;},
+    other:"Other versions", rec:"Recommended", dl:"Download",
+    soonMeta:"Available here as soon as it ships",
+    install:"How to install",
+    faq:"Common questions",
+    footL:"EcoMate — always the latest version", footR:"© 2026 EcoMate",
+    steps:{
+      android:[["Download","Tap the button above to get the APK file."],
+               ["Open the file","Tap the downloaded file when it finishes."],
+               ["Allow install","If asked, allow installs from this source and finish."]],
+      windows:[["Download","Tap the button above to get the ZIP file."],
+               ["Extract the ZIP","Right-click the file and choose “Extract All”."],
+               ["Run the app","Open the EcoMate app inside the folder."]],
+      macos:[["Coming soon","The macOS version is on its way."],
+             ["Meanwhile","Use the Android or Windows version."],
+             ["Stay posted","The download button will light up here at launch."]],
+      ios:[["Coming soon","The iOS version is on its way."],
+           ["Meanwhile","Use the Android or Windows version."],
+           ["Stay posted","The download button will light up here at launch."]]
+    },
+    faqs:[
+      ["Which Android version should I take?","arm64 fits most phones — that is what the big button gives you. On an older phone, take armeabi-v7a from “Other versions”."],
+      ["How do updates work?","This page always carries the latest version. When a new one ships, download and install it from here to update."],
+      ["Is the download safe?","Yes — files come straight from EcoMate's official releases, not through any third-party site."]
+    ]
+  }
+};
+
+var lang = "bn";
+var ua = navigator.userAgent || "";
+var detected = /Android/i.test(ua) ? "android"
+  : /iPhone|iPad|iPod/i.test(ua) ? "ios"
+  : /Macintosh|Mac OS/i.test(ua) ? "macos"
+  : /Windows/i.test(ua) ? "windows" : "android";
+var platform = detected;
+var openCards = {};
+var firstRender = true;
+
+var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+function num(n){
+  var s = String(n);
+  if (lang === "bn") s = s.replace(/[0-9]/g, function(d){ return BN_DIGITS[+d]; });
+  return s + " MB";
+}
+var ICON_DL = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19.5h16"/></svg>';
+var ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
+var ICON_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>';
+
+function buildSelector(){
+  var sel = document.getElementById("selector");
+  sel.querySelectorAll("button").forEach(function(b){ b.remove(); });
+  PF_ORDER.forEach(function(p){
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role","tab");
+    b.innerHTML = PF[p].icon + "<span>" + PF[p].name + "</span>";
+    b.className = p === platform ? "on" : "";
+    b.setAttribute("aria-selected", p === platform ? "true" : "false");
+    b.onclick = function(){ platform = p; render(); };
+    sel.appendChild(b);
+  });
+  document.getElementById("selPill").style.transform =
+    "translateX(" + (PF_ORDER.indexOf(platform) * 100) + "%)";
+}
+
+function variantRows(app, t){
+  var rows = app.variants || PF_ORDER.map(function(p){ return {pf:p, label:PF[p].name}; });
+  return rows.map(function(v){
+    var right = v.url
+      ? '<a class="vdl" href="' + v.url + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5"/><path d="M4 19.5h16"/></svg>' +
+        t.dl + "</a>"
+      : '<span class="vsoon">' + t.soon + "</span>";
+    var sub = v.url ? "<small>" + num(v.size) + "</small>" : "";
+    var rec = v.rec ? '<span class="rec">' + t.rec + "</span>" : "";
+    return '<div class="vrow"><span style="display:contents">' +
+      PF[v.pf].icon.replace("<svg", '<svg class="pf"') + "</span>" +
+      '<span class="vlabel">' + v.label + rec + sub + "</span>" + right + "</div>";
+  }).join("");
+}
+
+function buildCards(){
+  var t = T[lang];
+  document.getElementById("cards").innerHTML = APPS.map(function(app, idx){
+    var main = app.main && app.main[platform];
+    var badge = app.live
+      ? '<span class="badge live">' + t.latest + "</span>"
+      : '<span class="badge soon">' + t.soon + "</span>";
+    var meta = app.live
+      ? '<span class="dot"></span>' + app.date[lang] +
+        (main ? '<span class="sep">•</span>' + num(main.size) : "")
+      : t.soonMeta;
+    var btn = main
+      ? '<a class="dl" href="' + main.url + '">' +
+        PF[platform].icon.replace("<svg", '<svg class="pf"') +
+        '<span class="grow">' + t.downloadFor(PF[platform].name) + "</span>" +
+        '<span class="size">' + num(main.size) + "</span>" + ICON_DL + "</a>"
+      : '<button class="dl disabled" type="button" disabled>' + ICON_CLOCK + t.soon + "</button>";
+    var open = !!openCards[app.id];
+    return '<article class="card' + (firstRender ? " anim" : "") + '" data-app="' + app.id + '"' +
+      (firstRender ? ' style="animation-delay:' + (idx * 70) + 'ms"' : "") + ">" +
+      '<div class="card-top">' +
+        '<div class="tile" style="background:' + app.color + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + app.icon + "</svg>" +
+        "</div>" +
+        "<div><h2>" + app.name + badge + "</h2>" +
+        '<p class="desc">' + app.desc[lang] + "</p>" +
+        '<p class="meta">' + meta + "</p></div>" +
+      "</div>" + btn +
+      '<button class="more" type="button" aria-expanded="' + open + '" data-more="' + app.id + '">' +
+        t.other + ICON_CHEV + "</button>" +
+      '<div class="versions' + (open ? " open" : "") + '">' + variantRows(app, t) + "</div>" +
+    "</article>";
+  }).join("");
+
+  document.querySelectorAll("[data-more]").forEach(function(b){
+    b.onclick = function(){
+      var id = b.getAttribute("data-more");
+      openCards[id] = !openCards[id];
+      b.setAttribute("aria-expanded", openCards[id] ? "true" : "false");
+      b.nextElementSibling.classList.toggle("open", openCards[id]);
+    };
+  });
+  firstRender = false;
+}
+
+
+function render(){
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.getElementById("heroTitle").textContent = t.title;
+  document.getElementById("heroSub").textContent = t.sub;
+  document.getElementById("detectedText").textContent = t.detected(PF[detected].name);
+  document.getElementById("installTitle").textContent = t.install;
+  document.getElementById("faqTitle").textContent = t.faq;
+  document.getElementById("footLeft").textContent = t.footL;
+  document.getElementById("footRight").textContent = t.footR;
+  document.getElementById("steps").innerHTML = t.steps[platform].map(function(s, i){
+    var n = lang === "bn" ? BN_DIGITS[i + 1] : String(i + 1);
+    return '<div class="step"><span class="n">' + n + "</span><div><h3>" + s[0] +
+      "</h3><p>" + s[1] + "</p></div></div>";
+  }).join("");
+  document.getElementById("faq").innerHTML = t.faqs.map(function(f){
+    return "<details><summary>" + f[0] + ICON_CHEV + '</summary><p class="a">' + f[1] + "</p></details>";
+  }).join("");
+  buildSelector();
+  buildCards();
+  moveLangPill();
+}
+
+function moveLangPill(){
+  var on = document.getElementById(lang === "bn" ? "langBn" : "langEn");
+  var pill = document.getElementById("langPill");
+  pill.style.width = on.offsetWidth + "px";
+  pill.style.transform = "translateX(" + (on.offsetLeft - 3) + "px)";
+  document.getElementById("langBn").classList.toggle("on", lang === "bn");
+  document.getElementById("langEn").classList.toggle("on", lang === "en");
+}
+document.getElementById("langBn").onclick = function(){ lang = "bn"; render(); };
+document.getElementById("langEn").onclick = function(){ lang = "en"; render(); };
+window.addEventListener("resize", moveLangPill);
+render();
+loadReleases();
+</script>
+</body>
+</html>
