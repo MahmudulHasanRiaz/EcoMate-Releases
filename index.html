@@ -116,6 +116,7 @@ header{
 }
 .badge.live{background:rgba(14,159,110,.13);color:var(--green)}
 .badge.soon{background:var(--grey-btn);color:var(--grey-ink)}
+.by{color:var(--muted);font-size:13.5px;font-weight:700;letter-spacing:.02em;margin-top:1px}
 .desc{color:var(--muted);font-size:16px;line-height:1.5;margin-top:3px}
 .meta{margin-top:7px;font-size:14px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .meta .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
@@ -284,26 +285,22 @@ PF.ios.icon = PF.macos.icon;
 var PF_ORDER = ["android","windows","macos","ios"];
 
 var APPS = [
-  { id:"inbox", name:"Inbox", color:"linear-gradient(135deg,#7c3aed,#a855f7)",
+  { id:"ecomate", name:"EcoMate", color:"linear-gradient(135deg,#1446cb,#1f6bff)",
+    icon:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
+    desc:{bn:"পুরো অ্যাডমিন প্যানেল — অর্ডার, পণ্য, EcoChat সব এক অ্যাপে।",
+          en:"The full admin panel — orders, products and EcoChat in one app."} },
+  { id:"pos", name:"EcoPOS", by:true, color:"linear-gradient(135deg,#e11d63,#f43f5e)",
+    icon:'<rect x="5" y="2.8" width="14" height="18.4" rx="2"/><path d="M8.5 6.8h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01" stroke-width="2.6"/>',
+    desc:{bn:"দোকানের বিক্রি আর হিসাব — ক্যাশ কাউন্টারের জন্য।",
+          en:"In-store sales and billing for the cash counter."} },
+  { id:"inbox", name:"EcoChat", by:true, color:"linear-gradient(135deg,#7c3aed,#a855f7)",
     icon:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.3-1.1L3 20l1.1-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/>',
     desc:{bn:"Messenger, WhatsApp, Instagram — সব চ্যানেলের মেসেজ এক জায়গায়।",
           en:"Messenger, WhatsApp and Instagram messages, all in one place."} },
-  { id:"ecomate", name:"EcoMate", color:"linear-gradient(135deg,#1446cb,#1f6bff)",
-    icon:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
-    desc:{bn:"পুরো অ্যাডমিন প্যানেল — অর্ডার, পণ্য, ইনবক্স সব এক অ্যাপে।",
-          en:"The full admin panel — orders, products and inbox in one app."} },
-  { id:"orders", name:"Orders", color:"linear-gradient(135deg,#f59e0b,#f97316)",
-    icon:'<path d="M6 2.8h12V21l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21Z"/><path d="M9 7.5h6M9 11h6M9 14.5h3.5"/>',
-    desc:{bn:"অর্ডার দেখা, স্ট্যাটাস বদল আর কুরিয়ার — দ্রুত হাতে।",
-          en:"View orders, update status and book couriers, fast."} },
-  { id:"packing", name:"Packing", color:"linear-gradient(135deg,#0e9f6e,#14b8a6)",
+  { id:"packing", name:"EcoPack", by:true, color:"linear-gradient(135deg,#0e9f6e,#14b8a6)",
     icon:'<path d="M12 2.8 21 7.6v8.8l-9 4.8-9-4.8V7.6Z"/><path d="M3.2 7.7 12 12.4l8.8-4.7M12 12.4v8.7"/>',
     desc:{bn:"প্যাকিং আর লেবেল প্রিন্ট — গুদামের কাজ সহজে।",
-          en:"Packing and label printing, made easy for the warehouse."} },
-  { id:"pos", name:"POS", color:"linear-gradient(135deg,#e11d63,#f43f5e)",
-    icon:'<rect x="5" y="2.8" width="14" height="18.4" rx="2"/><path d="M8.5 6.8h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01" stroke-width="2.6"/>',
-    desc:{bn:"দোকানের বিক্রি আর হিসাব — ক্যাশ কাউন্টারের জন্য।",
-          en:"In-store sales and billing for the cash counter."} }
+          en:"Packing and label printing, made easy for the warehouse."} }
 ];
 
 /* ---- live releases: manifest (same-origin) + GitHub API, all apps ---- */
@@ -514,6 +511,7 @@ function buildCards(){
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + app.icon + "</svg>" +
         "</div>" +
         "<div><h2>" + app.name + badge + "</h2>" +
+        (app.by ? '<p class="by">by EcoMate</p>' : "") +
         '<p class="desc">' + app.desc[lang] + "</p>" +
         '<p class="meta">' + meta + "</p></div>" +
       "</div>" + btn +

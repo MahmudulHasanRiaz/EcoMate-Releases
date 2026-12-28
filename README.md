@@ -9,9 +9,8 @@ Each app has its own rolling release, updated automatically by CI on every succe
 | App | Release |
 |---|---|
 | EcoMate | `ecomate-latest` |
-| EcoMate Inbox | `inbox-latest` |
-| EcoMate Packing | `packing-latest` |
-| EcoMate Order Management | `orders-latest` |
-| EcoMate POS | `pos-latest` |
+| EcoPOS by EcoMate | `pos-latest` |
+| EcoChat by EcoMate | `inbox-latest` |
+| EcoPack by EcoMate | `packing-latest` |
 
 Android APK variants: `arm64` (most phones), `armeabi-v7a` (older phones), `x86_64` (emulator).
