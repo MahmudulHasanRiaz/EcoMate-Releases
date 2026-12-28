@@ -76,7 +76,9 @@ function render(){const t=T[lang];document.documentElement.lang=lang;
 bn.onclick=()=>{lang="bn";localStorage.setItem("lang",lang);render()};
 en.onclick=()=>{lang="en";localStorage.setItem("lang",lang);render()};
 render();
-fetch("https://api.github.com/repos/MahmudulHasanRiaz/EcoMate-Releases/releases?per_page=100")
-.then(r=>r.json()).then(r=>{rels=r;render()})
-.catch(()=>{const t=T[lang];apps.innerHTML=`<p class="empty">${t.err} <a href="https://github.com/MahmudulHasanRiaz/EcoMate-Releases/releases">${t.open}</a></p>`});
+try{const c=JSON.parse(localStorage.getItem("rels")||"null");if(Array.isArray(c)){rels=c;render()}}catch(e){}
+fetch("https://api.github.com/repos/MahmudulHasanRiaz/EcoMate-Releases/releases?per_page=100",{headers:{Accept:"application/vnd.github+json"}})
+.then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+.then(r=>{rels=Array.isArray(r)?r:[];try{localStorage.setItem("rels",JSON.stringify(rels))}catch(e){}render()})
+.catch(()=>{if(!Array.isArray(rels))rels=[];render()});
 </script></body></html>
