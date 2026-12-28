@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoMate Apps — Download</title><meta name="description" content="Official EcoMate app downloads for Android, Windows, macOS and iOS.">
+<style>
+:root{--blue:#1446cb;--ink:#0b1530;--mut:#5a6a8a;--bg:#f4f7ff;--card:#fff;--line:#dbe4f7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#eaf0ff,var(--bg) 320px);color:var(--ink)}
+.wrap{max-width:1080px;margin:auto;padding:48px 20px 64px}
+.logo{width:64px;height:64px;border-radius:16px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:800;font-size:30px;box-shadow:0 12px 30px #1446cb44}
+h1{font-size:clamp(30px,5vw,46px);margin:18px 0 6px;letter-spacing:-.02em}.sub{color:var(--mut);font-size:17px;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 6px 24px #1446cb12}
+.card h2{margin:0 0 4px;font-size:21px}.meta{color:var(--mut);font-size:13px;margin-bottom:16px}
+.plat{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:14px 0 8px}
+a.dl{display:flex;justify-content:space-between;gap:10px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:6px 0;font-weight:600}
+a.dl:hover{border-color:var(--blue);background:#f0f4ff}a.dl small{color:var(--mut);font-weight:500;white-space:nowrap}
+.empty{color:var(--mut)}footer{margin-top:44px;color:var(--mut);font-size:13px}
+</style></head><body><div class="wrap">
+<div class="logo">e</div><h1>EcoMate Apps</h1>
+<p class="sub">Official downloads — Android, Windows, macOS &amp; iOS. Always the latest production build. / অফিসিয়াল ডাউনলোড — সবসময় সর্বশেষ সংস্করণ।</p>
+<div id="apps" class="grid"><p class="empty">Loading latest releases…</p></div>
+<footer>Binaries are published automatically by EcoMate CI. Android: download the arm64 APK (most phones). iOS builds need TestFlight/App Store for real iPhones.</footer>
+</div><script>
+const APPS=[['ecomate','EcoMate'],['inbox','EcoMate Inbox'],['packing','EcoMate Packing'],['orders','EcoMate Order Management'],['pos','EcoMate POS']];
+const fmt=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
+function plat(n){if(n.endsWith('.apk'))return'Android';if(/Windows/.test(n))return'Windows';if(/macOS/.test(n))return'macOS';if(/iOS/.test(n))return'iOS';if(/Web/.test(n))return'Web';return'Other'}
+function variant(n){if(/arm64/.test(n))return'arm64 — most phones';if(/armeabi/.test(n))return'armeabi-v7a — older phones';if(/x86_64/.test(n))return'x86_64 — emulator';return n}
+fetch('https://api.github.com/repos/MahmudulHasanRiaz/EcoMate-Releases/releases?per_page=100')
+.then(r=>r.json()).then(rels=>{
+ const byTag={};rels.forEach(r=>byTag[r.tag_name]=r);
+ const html=APPS.map(([key,name])=>{
+  const rel=byTag[key+'-latest'];
+  if(!rel||!rel.assets.length)return `<section class="card"><h2>${name}</h2><p class="empty">Coming soon.</p></section>`;
+  const groups={};rel.assets.forEach(a=>{(groups[plat(a.name)]??=[]).push(a)});
+  const order=['Android','Windows','macOS','iOS','Web','Other'];
+  const body=order.filter(p=>groups[p]).map(p=>`<div class="plat">${p}</div>`+groups[p].map(a=>`<a class="dl" href="${a.browser_download_url}"><span>${variant(a.name)}</span><small>${fmt(a.size)} ↓</small></a>`).join('')).join('');
+  return `<section class="card"><h2>${name}</h2><div class="meta">Updated ${new Date(rel.published_at||rel.created_at).toLocaleDateString()}</div>${body}</section>`;
+ }).join('');
+ document.getElementById('apps').innerHTML=html;
+}).catch(()=>document.getElementById('apps').innerHTML='<p class="empty">Could not load releases. <a href="https://github.com/MahmudulHasanRiaz/EcoMate-Releases/releases">Open GitHub releases</a></p>');
+</script></body></html>
